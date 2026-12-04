@@ -5,7 +5,7 @@ pour les émotions. Inspirée de l'univers Halo sans reprendre l'emblème offici
 
 | Fichier | Usage |
 |---|---|
-| `galoob-avatar-discord.png` | Avatar du bot (Discord affiche les avatars en cercle) |
+| `galoob-avatar-discord.png` | Avatar du bot, sans fond (centré pour que le cercle de Discord ne coupe aucune pointe) |
 | `galoob-icone-1024.png` | Icône haute définition, fond transparent |
 | `galoob-<expression>.png` / `.svg` | Expressions : neutre, content, satisfait, triste, alerte, perplexe, analyse |
 | `planche.png` | Aperçu de toutes les expressions |

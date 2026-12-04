@@ -206,16 +206,11 @@ async function main() {
     }
     await render(page, galoobSvg('neutre', { size: 1024 }), 1024, join(OUT, 'galoob-icone-1024.png'));
 
-    // Avatar Discord : Discord affiche les avatars en cercle, la pyramide est donc placée dans un disque.
+    // Avatar Discord, sans fond : la pyramide est réduite et centrée pour qu'aucune pointe
+    // ne soit coupée par le cercle dans lequel Discord affiche les avatars.
+    const inner = galoobSvg('neutre').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
     const avatar = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-      <defs>
-        <radialGradient id="bg" cx="0.5" cy="0.45" r="0.6">
-          <stop offset="0" stop-color="#1d2738"/><stop offset="1" stop-color="#090d14"/>
-        </radialGradient>
-      </defs>
-      <circle cx="512" cy="512" r="512" fill="url(#bg)"/>
-      <circle cx="512" cy="512" r="488" fill="none" stroke="#43d9ff" stroke-opacity="0.35" stroke-width="6"/>
-      <svg x="132" y="118" width="760" height="760" viewBox="0 0 512 512">${galoobSvg('neutre').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>
+      <svg x="82" y="58" width="860" height="860" viewBox="0 0 512 512">${inner}</svg>
     </svg>`;
     await writeFile(join(OUT, 'galoob-avatar-discord.svg'), avatar);
     await render(page, avatar, 1024, join(OUT, 'galoob-avatar-discord.png'));
