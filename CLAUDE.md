@@ -14,6 +14,7 @@
 
 ## Technique
 - Node.js 22+, TypeScript strict (ESM, `NodeNext`, imports avec extension `.js`), discord.js v14, Vitest.
-- La logique métier reste pure et testable ; seuls les fichiers de `scripts/` et `snapshot.ts` parlent à Discord.
+- La logique métier reste pure et testable ; seuls `scripts/`, `connect.ts`, `snapshot.ts` et `setup/apply.ts` parlent à Discord.
+- L'utilisateur n'est pas développeur : expliquer simplement, guides pas à pas (GUIDE-DEMARRAGE.md).
 - Vérifications avant commit : `npm run typecheck` et `npm test`.
 - Cet environnement cloud n'a pas accès à discord.com : les tests réels se font sur la machine de l'utilisateur.

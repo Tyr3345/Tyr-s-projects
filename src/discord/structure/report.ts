@@ -37,7 +37,7 @@ export function renderReport(result: AuditResult, generatedAt: Date): string {
   lines.push('');
   lines.push('- La visibilité est calculée rôle par rôle ; les exceptions individuelles par membre sont seulement comptées.');
   lines.push('- Les règles AutoMod ne sont pas lues (cela exigerait la permission « Gérer le serveur »).');
-  lines.push('- Le plan cible est une proposition : les accès « à confirmer » ne sont pas signalés.');
+  lines.push('- Le plan cible est celui de src/discord/structure/target.ts.');
   lines.push('');
   return lines.join('\n');
 }

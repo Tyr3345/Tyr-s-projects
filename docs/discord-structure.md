@@ -2,7 +2,12 @@
 
 > Statut : **proposition**. Rien n'a été appliqué sur le serveur. Cette cible est codée dans
 > `src/discord/structure/target.ts` et sert de référence à `npm run audit:discord` (lecture seule).
-> Les accès « à confirmer » ne sont pas signalés par l'audit.
+> La construction se lance avec `npm run discord:construire` (voir GUIDE-DEMARRAGE.md).
+>
+> **Réglages par défaut retenus pour les questions 1 à 4** (modifiables dans `target.ts`) :
+> Candidat en lecture seule sur #arma3-halo ; #chroniques-de-terrium réservé au rôle Terrium (+ staff) ;
+> Modérateur voit #logs mais pas #départs ; rôle Quarantaine créé. Aucun rôle ne reçoit « Administrateur »
+> (le Fondateur est propriétaire du serveur et a déjà tous les droits).
 
 ---
 

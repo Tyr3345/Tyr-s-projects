@@ -3,53 +3,29 @@
 Outils de la communauté **Community Hub** (Discord, site communautaire, serveurs Arma 3 — univers Halo et
 Chroniques de Terrium).
 
-> État : **début de projet**. Seul l'**audit Discord en lecture seule** existe pour l'instant.
-> Rien n'a encore été testé sur le vrai serveur Discord.
+> État : **début de projet**. Le bot sait **vérifier** le serveur (lecture seule) et **construire** les
+> salons et rôles prévus. Testé automatiquement, mais **pas encore lancé sur le vrai serveur Discord**.
 
-## Prérequis
+👉 **Pour lancer le bot pas à pas, sans connaissances techniques : [GUIDE-DEMARRAGE.md](GUIDE-DEMARRAGE.md)**
 
-- Node.js 22 LTS ou plus récent (`node -v`)
-- Un bot Discord créé dans le [Developer Portal](https://discord.com/developers/applications)
+## Commandes
 
-## Installation
+| Commande | Effet |
+|---|---|
+| `npm run discord:verifier` | Lecture seule : compare le serveur au plan et écrit un rapport dans `reports/` |
+| `npm run discord:simuler` | Affiche ce qui serait créé. **Ne modifie rien.** Affiche le lien d'invitation si le bot n'est pas sur le serveur |
+| `npm run discord:construire` | Affiche le plan, demande de taper `OUI`, puis **crée** les rôles, catégories et salons manquants |
 
-```bash
-npm install
-```
+Garanties de la construction : uniquement des créations (rien n'est supprimé, renommé, déplacé ni modifié),
+relançable sans doublon, aucune permission « Administrateur » demandée ni attribuée, seul l'intent `Guilds`
+est utilisé (pas de lecture des messages ni de la liste des membres).
 
-```bash
-cp .env.example .env
-```
+La structure cible (rôles, salons, qui voit quoi) est définie dans
+[`src/discord/structure/target.ts`](src/discord/structure/target.ts) et décrite dans
+[`docs/discord-structure.md`](docs/discord-structure.md).
 
-Remplissez ensuite `.env` (token du bot et identifiant du serveur). **Ne committez jamais `.env`**, il est
-exclu par `.gitignore`.
-
-## Audit Discord (lecture seule)
-
-Compare le serveur réel à la structure cible décrite dans [`docs/discord-structure.md`](docs/discord-structure.md)
-et écrit un rapport Markdown dans `reports/` (dossier exclu de Git).
-
-Ce qu'il fait : lit les rôles, les catégories, les salons, leurs permissions et les réglages de sécurité.
-Ce qu'il **ne fait pas** : aucune création, modification ou suppression ; aucune commande enregistrée ;
-aucune lecture des messages ni de la liste des membres (seul l'intent `Guilds` est demandé).
-
-### Créer et inviter le bot
-
-1. Developer Portal → *New Application* → onglet **Bot** → *Reset Token* → copiez le token dans `.env`.
-   Laissez **désactivés** les intents privilégiés (*Presence*, *Server Members*, *Message Content*).
-2. Onglet **OAuth2 → URL Generator** : cochez le scope `bot`, puis la seule permission **View Channels**.
-3. Ouvrez l'URL générée et invitez le bot sur votre serveur.
-4. Dans Discord, activez le mode développeur (Paramètres → Avancés), faites clic droit sur le serveur →
-   *Copier l'identifiant du serveur*, et collez-le dans `DISCORD_GUILD_ID`.
-
-### Lancer l'audit
-
-```bash
-npm run audit:discord
-```
-
-Le rapport classe les constats en 🔴 critique, 🟠 attention et 🔵 info, puis liste les rôles et salons
-présents, ceux à créer, et l'existant hors plan (jamais proposé à la suppression).
+Configuration : copier `.env.example` en `.env` et renseigner `DISCORD_TOKEN` et `DISCORD_GUILD_ID`.
+**Ne jamais committer `.env`** (exclu par `.gitignore`).
 
 ## Développement
 
@@ -65,8 +41,14 @@ npm test
 
 ```
 docs/                       Documentation (plan de structure Discord)
-scripts/audit-discord.ts    Point d'entrée de l'audit (seul fichier qui se connecte à Discord)
+scripts/audit-discord.ts    npm run discord:verifier
+scripts/setup-discord.ts    npm run discord:simuler / discord:construire
 src/config/env.ts           Lecture et validation de la configuration
+src/discord/connect.ts      Connexion au serveur, messages d'erreur lisibles
+src/discord/setup/
+  plan.ts                   Calcul de ce qu'il faut créer (fonction pure, testée)
+  render.ts                 Affichage du plan en français
+  apply.ts                  Exécution des créations sur Discord
 src/discord/structure/
   target.ts                 Structure cible (rôles, catégories, salons, accès privés)
   types.ts                  Instantané du serveur, indépendant de discord.js

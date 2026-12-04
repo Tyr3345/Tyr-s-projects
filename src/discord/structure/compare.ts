@@ -4,6 +4,7 @@ import {
   normalizeName,
   TARGET_CATEGORIES,
   TARGET_ROLES,
+  viewersOf,
   type RoleKey,
   type TargetChannel,
 } from './target.js';
@@ -189,9 +190,10 @@ function checkExposure(
   channel: ChannelSnapshot,
   add: Add,
 ): void {
-  if (!target.viewers) return;
+  if (!target.private) return;
   const label = displayName(target);
-  const allowed = new Set<RoleKey>([...target.viewers, ...(target.optionalViewers ?? [])]);
+  const viewers = viewersOf(target);
+  const allowed = new Set<RoleKey>(viewers);
 
   const everyone = guild.roles.find((r) => r.id === guild.everyoneRoleId);
   if (everyone && roleCanView(guild, everyone, channel)) {
@@ -206,7 +208,7 @@ function checkExposure(
     add('critique', 'private.exposed', `${label} est visible par le rôle « ${role.name} », qui ne devrait pas y avoir accès.`);
   }
 
-  for (const key of target.viewers) {
+  for (const key of viewers) {
     const role = rolesByKey.get(key);
     if (role && !roleCanView(guild, role, channel)) {
       add('attention', 'private.missing_access', `Le rôle « ${role.name} » ne voit pas ${label} alors qu'il devrait.`);

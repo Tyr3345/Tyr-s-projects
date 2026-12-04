@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { auditGuild } from '../src/discord/structure/compare.js';
 import { ADMINISTRATOR, roleCanView, VIEW_CHANNEL } from '../src/discord/structure/permissions.js';
 import { renderReport } from '../src/discord/structure/report.js';
-import { normalizeName, TARGET_CATEGORIES, TARGET_ROLES } from '../src/discord/structure/target.js';
+import { normalizeName, TARGET_CATEGORIES, TARGET_ROLES, viewersOf } from '../src/discord/structure/target.js';
 import type { ChannelSnapshot, GuildSnapshot, OverwriteSnapshot, RoleSnapshot } from '../src/discord/structure/types.js';
 import { ConfigError, readDiscordAuditEnv } from '../src/config/env.js';
 
@@ -48,9 +48,9 @@ function compliantGuild(): { roles: RoleSnapshot[]; channels: ChannelSnapshot[];
     });
     for (const ch of cat.channels) {
       const overwrites: OverwriteSnapshot[] = [];
-      if (ch.viewers) {
+      if (ch.private) {
         overwrites.push(deny(GUILD_ID, VIEW_CHANNEL));
-        for (const v of ch.viewers) overwrites.push(allow(ROLE_IDS[v]!, VIEW_CHANNEL));
+        for (const v of viewersOf(ch)) overwrites.push(allow(ROLE_IDS[v]!, VIEW_CHANNEL));
       }
       channels.push({ id: String(next++), name: ch.name, kind: ch.kind, parentId: catId, overwrites });
     }
@@ -119,12 +119,12 @@ describe('auditGuild', () => {
     expect(findings.find((f) => f.code === 'private.exposed')?.message).toContain('Candidat');
   });
 
-  it('ne signale pas un accès « à confirmer » (Modérateur sur #logs)', () => {
+  it('signale un Modérateur qui voit #départs (réservé RH)', () => {
     const g = compliantGuild();
-    const idx = g.channels.findIndex((c) => c.name === 'logs');
+    const idx = g.channels.findIndex((c) => c.name === 'départs');
     const ch = g.channels[idx]!;
     g.channels[idx] = { ...ch, overwrites: [...ch.overwrites, allow(ROLE_IDS.moderateur!, VIEW_CHANNEL)] };
-    expect(codes(g.snapshot())).not.toContain('private.exposed');
+    expect(codes(g.snapshot())).toContain('private.exposed');
   });
 
   it('signale la permission Administrateur ailleurs que sur Fondateur', () => {
@@ -192,6 +192,10 @@ describe('readDiscordAuditEnv', () => {
       token: 'abc',
       guildId: '123456789012345678',
     });
+  });
+
+  it('tolère le caractère invisible ajouté par le Bloc-notes de Windows', () => {
+    expect(readDiscordAuditEnv({ '\uFEFFDISCORD_TOKEN': 'abc', DISCORD_GUILD_ID: '123456789012345678' }).token).toBe('abc');
   });
 
   it('refuse une configuration invalide sans divulguer le token', () => {

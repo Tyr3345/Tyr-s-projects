@@ -22,7 +22,8 @@ export function loadDotEnv(path = '.env'): void {
  */
 export function readDiscordAuditEnv(source: NodeJS.ProcessEnv = process.env): DiscordAuditEnv {
   const errors: string[] = [];
-  const token = source.DISCORD_TOKEN?.trim() ?? '';
+  // Le Bloc-notes de Windows peut ajouter un caractère invisible (BOM) au début du fichier .env.
+  const token = (source.DISCORD_TOKEN ?? source['\uFEFFDISCORD_TOKEN'])?.trim() ?? '';
   const guildId = source.DISCORD_GUILD_ID?.trim() ?? '';
 
   if (token === '') errors.push('DISCORD_TOKEN est vide ou absent.');
