@@ -41,6 +41,8 @@ const EXPRESSIONS = {
   triste: { label: 'Triste', brows: [-20, 20], lift: [6, 6], lid: 'sad', gaze: [0, 10], pupil: 34 },
   alerte: { label: 'Alerte', brows: [24, -24], lift: [10, 10], lid: 'open', gaze: [0, 0], pupil: 22 },
   perplexe: { label: 'Perplexe', brows: [-14, 6], lift: [-18, 8], lid: 'open', gaze: [12, -6], pupil: 32 },
+  mechant: { label: 'Méchant', brows: [32, -32], lift: [16, 16], lid: 'glare', gaze: [0, 8], pupil: 26 },
+  malicieux: { label: 'Malicieux', brows: [-18, -16], lift: [-22, 8], lid: 'sly', gaze: [-16, 4], pupil: 27 },
   analyse: { label: 'Analyse', brows: [4, -4], lift: [2, 2], lid: 'focus', gaze: [10, -8], pupil: 28, scan: true },
 };
 
@@ -50,6 +52,10 @@ function eyeAperture(lid) {
     open: { ey: y, top: y - 170, bottom: y + 170 },
     sad: { ey: y + 8, top: y - 16, bottom: y + 160 },
     focus: { ey: y, top: y - 100, bottom: y + 100 },
+    // Regard noir : paupière haute basse et presque plate.
+    glare: { ey: y + 2, top: y - 2, bottom: y + 150 },
+    // Œil plissé en coin, l'air de préparer un mauvais coup.
+    sly: { ey: y + 8, top: y - 34, bottom: y + 84 },
   };
   const sh = shapes[lid] ?? shapes.open;
   const w = EYE.r + 10;

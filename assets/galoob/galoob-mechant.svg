@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Galoob — Méchant</title>
+  <defs>
+    <clipPath id="aperture-mechant"><path d="M188,278 Q256,274 324,278 Q256,426 188,278 Z"/></clipPath>
+  </defs>
+
+  <!-- Contour : halo blanc puis trait noir (lisible en thème sombre et clair) -->
+  <path d="M256,34 L62,322 L256,452 L450,322 Z" fill="#0a0a0a" stroke="#ffffff" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M256,34 L62,322 L256,452 L450,322 Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Faces : noire à gauche, blanche à droite -->
+  <path d="M256,34 L256,452 L450,322 Z" fill="#f4f4f2"/>
+
+  <!-- Sourcils (couleur inverse de leur face) -->
+  <path d="M172,202.05 L240,199.5 L240,216.5 L172,213.95 Z" fill="#f4f4f2" stroke="#f4f4f2" stroke-width="5" stroke-linejoin="round" transform="rotate(32 206 208)"/>
+  <path d="M272,199.5 L340,202.05 L340,213.95 L272,216.5 Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" transform="rotate(-32 306 208)"/>
+
+  <!-- Œil -->
+  
+      
+      <g clip-path="url(#aperture-mechant)">
+        <circle cx="256" cy="276" r="58" fill="#f4f4f2" stroke="#0a0a0a" stroke-width="7"/>
+        <circle cx="256" cy="284" r="26" fill="#0a0a0a"/>
+        <circle cx="246.9" cy="273.6" r="4.16" fill="#f4f4f2"/>
+      </g>
+      <path d="M194,278 Q256,274 318,278" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M194,278 Q256,274 318,278" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      
+</svg>

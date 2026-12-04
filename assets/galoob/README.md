@@ -8,7 +8,7 @@ la garde lisible sur fond sombre comme sur fond clair.
 |---|---|
 | `galoob-avatar-discord.png` | Avatar du bot, sans fond (centré pour que le cercle de Discord ne coupe aucune pointe) |
 | `galoob-icone-1024.png` | Icône haute définition, fond transparent |
-| `galoob-<expression>.png` / `.svg` | Expressions : neutre, content, satisfait, triste, alerte, perplexe, analyse |
+| `galoob-<expression>.png` / `.svg` | Expressions : neutre, content, satisfait, triste, alerte, perplexe, mechant, malicieux, analyse |
 | `planche.png` | Aperçu de toutes les expressions |
 
 Les `.svg` sont vectoriels : nets à toutes les tailles (site, bannières, impression).

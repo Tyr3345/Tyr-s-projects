@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Galoob — Malicieux</title>
+  <defs>
+    <clipPath id="aperture-malicieux"><path d="M188,284 Q256,242 324,284 Q256,360 188,284 Z"/></clipPath>
+  </defs>
+
+  <!-- Contour : halo blanc puis trait noir (lisible en thème sombre et clair) -->
+  <path d="M256,34 L62,322 L256,452 L450,322 Z" fill="#0a0a0a" stroke="#ffffff" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M256,34 L62,322 L256,452 L450,322 Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Faces : noire à gauche, blanche à droite -->
+  <path d="M256,34 L256,452 L450,322 Z" fill="#f4f4f2"/>
+
+  <!-- Sourcils (couleur inverse de leur face) -->
+  <path d="M172,164.05 L240,161.5 L240,178.5 L172,175.95 Z" fill="#f4f4f2" stroke="#f4f4f2" stroke-width="5" stroke-linejoin="round" transform="rotate(-18 206 170)"/>
+  <path d="M272,191.5 L340,194.05 L340,205.95 L272,208.5 Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" transform="rotate(-16 306 200)"/>
+
+  <!-- Œil -->
+  
+      
+      <g clip-path="url(#aperture-malicieux)">
+        <circle cx="256" cy="276" r="58" fill="#f4f4f2" stroke="#0a0a0a" stroke-width="7"/>
+        <circle cx="240" cy="280" r="27" fill="#0a0a0a"/>
+        <circle cx="230.55" cy="269.2" r="4.32" fill="#f4f4f2"/>
+      </g>
+      <path d="M194,284 Q256,242 318,284" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M194,284 Q256,242 318,284" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M194,284 Q256,360 318,284" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M194,284 Q256,360 318,284" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
