@@ -27,7 +27,7 @@ Node.js est le logiciel qui fait tourner le bot.
 ## Étape 3 — Créer le bot sur Discord
 
 1. Allez sur **https://discord.com/developers/applications** et connectez-vous.
-2. Cliquez sur **New Application**, nommez-la `Community Hub`, acceptez les conditions, **Create**.
+2. Cliquez sur **New Application**, nommez-la `Galoob` (ou le nom de votre choix), acceptez les conditions, **Create**.
 3. Dans le menu de gauche, cliquez sur **Bot**.
 4. Cliquez sur **Reset Token**, confirmez, puis **Copy**. Gardez-le pour l'étape 4 (ne le partagez pas).
 5. Sur la même page, laissez **désactivées** les trois options « Privileged Gateway Intents »
@@ -104,7 +104,7 @@ l'autre, puis vérifie le résultat.
 
 ## Étape 9 — Les 3 réglages à faire à la main
 
-1. **Paramètres du serveur → Rôles** : faites glisser le rôle du bot (« Community Hub ») **juste sous
+1. **Paramètres du serveur → Rôles** : faites glisser le rôle du bot (il porte le nom du bot, par exemple « Galoob ») **juste sous
    « Recruteur »**. Ainsi le bot ne pourra jamais donner un rôle du staff.
 2. Donnez-vous le rôle **Fondateur**, et attribuez les rôles du staff aux bonnes personnes.
 3. **Paramètres du serveur → Sécurité** : activez **la 2FA pour la modération** et mettez le niveau de
