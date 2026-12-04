@@ -79,8 +79,8 @@ describe('buildSetupPlan', () => {
 
     expect(created.filter((c) => c.startsWith('role:'))).toHaveLength(TARGET_ROLES.length);
     expect(created).toContain('createCategory:ADMINISTRATION');
-    expect(created).toContain('createChannel:départs');
-    expect(created).not.toContain('createChannel:général');
+    expect(created).toContain('createChannel:🚪・départs');
+    expect(created.some((c) => c.includes('général'))).toBe(false);
     expect(plan.kept).toEqual(['#général']);
     expect(plan.untouched).toEqual(['🔊 Général']);
   });
@@ -151,7 +151,7 @@ describe('permissions des salons', () => {
 describe('affichage', () => {
   it('le plan en français indique qui voit les salons privés', () => {
     const text = renderPlan(buildSetupPlan(currentGuild()));
-    expect(text).toContain('#départs — visible par : Fondateur, Administrateur, Recruteur');
+    expect(text).toContain('#🚪・départs — visible par : Fondateur, Administrateur, Recruteur');
     expect(text).toContain('ne supprime, ne renomme et ne déplace jamais rien');
   });
 

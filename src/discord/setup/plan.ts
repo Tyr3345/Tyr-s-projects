@@ -1,5 +1,6 @@
 import { PermissionFlagsBits as P } from 'discord.js';
 import {
+  decoratedName,
   normalizeName,
   TARGET_CATEGORIES,
   TARGET_ROLES,
@@ -134,7 +135,7 @@ export function buildSetupPlan(guild: GuildSnapshot): SetupPlan {
       }
       actions.push({
         type: 'createChannel',
-        name: channel.name,
+        name: decoratedName(channel),
         kind: channel.kind,
         category: category.name,
         overwrites: channelOverwrites(channel),

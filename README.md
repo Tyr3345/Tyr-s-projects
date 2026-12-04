@@ -15,6 +15,8 @@ Chroniques de Terrium).
 | `npm run discord:verifier` | Lecture seule : compare le serveur au plan et écrit un rapport dans `reports/` |
 | `npm run discord:simuler` | Affiche ce qui serait créé. **Ne modifie rien.** Affiche le lien d'invitation si le bot n'est pas sur le serveur |
 | `npm run discord:construire` | Affiche le plan, demande de taper `OUI`, puis **crée** les rôles, catégories et salons manquants |
+| `npm run discord:emojis:simuler` | Affiche les salons du plan qui recevraient un émoji (« avant → après »). **Ne modifie rien.** |
+| `npm run discord:emojis` | Demande de taper `OUI`, puis **renomme** ces salons (nom uniquement, autorisations inchangées) |
 
 Garanties de la construction : uniquement des créations (rien n'est supprimé, renommé, déplacé ni modifié),
 relançable sans doublon, aucune permission « Administrateur » demandée ni attribuée, seul l'intent `Guilds`
@@ -49,6 +51,7 @@ src/discord/setup/
   plan.ts                   Calcul de ce qu'il faut créer (fonction pure, testée)
   render.ts                 Affichage du plan en français
   apply.ts                  Exécution des créations sur Discord
+  emojis.ts                 Ajout des émojis aux noms des salons existants
 src/discord/structure/
   target.ts                 Structure cible (rôles, catégories, salons, accès privés)
   types.ts                  Instantané du serveur, indépendant de discord.js

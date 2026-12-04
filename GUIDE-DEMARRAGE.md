@@ -118,6 +118,24 @@ Le rapport est enregistré dans le dossier `reports`.
 
 ---
 
+## Bonus — Ajouter des émojis aux noms des salons
+
+Exemple : `annonces` devient `📢・annonces`, `départs` devient `🚪・départs`. Seul le nom change : les
+autorisations et les messages restent identiques. Les salons qui ont déjà un émoji (mis à la main) et ceux
+qui ne font pas partie du plan ne sont pas touchés.
+
+D'abord, voir la liste « avant → après » sans rien modifier :
+```
+npm run discord:emojis:simuler
+```
+Puis, si ça vous plaît (il faudra taper `OUI`) :
+```
+npm run discord:emojis
+```
+Les nouveaux salons créés plus tard par `npm run discord:construire` auront directement leur émoji.
+
+---
+
 ## Questions fréquentes
 
 **Le bot doit-il rester allumé ?**

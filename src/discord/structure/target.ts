@@ -170,6 +170,53 @@ export const TARGET_CATEGORIES: readonly TargetCategory[] = [
   },
 ];
 
+/**
+ * Émoji affiché devant chaque salon. Purement décoratif : la reconnaissance des salons ignore les émojis,
+ * donc l'audit et la construction fonctionnent avec ou sans.
+ */
+export const CHANNEL_EMOJIS: Readonly<Record<string, string>> = {
+  bienvenue: '👋',
+  annonces: '📢',
+  'bibliothèque': '📚',
+  'liens-utiles': '🔗',
+  'site-communauté': '🌐',
+  'général': '💬',
+  'présentations': '🙋',
+  partage: '📎',
+  'screenshots-et-clips': '📸',
+  'Vocal Général': '🔊',
+  'Vocal Détente': '☕',
+  'arma3-halo': '🪖',
+  'chroniques-de-terrium': '📜',
+  'Vocal Opérations-et-événements': '🎯',
+  recrutement: '📝',
+  'aide-et-support': '🆘',
+  tickets: '🎫',
+  staff: '👥',
+  'modération': '🔨',
+  logs: '📋',
+  'validation-arrivées': '✅',
+  'départs': '🚪',
+  'suivi-recrutement': '📈',
+  'entretiens-formations': '🎓',
+  'dossiers-membres': '📁',
+  'logs-rh': '🧾',
+  'Vocal Réunion-staff': '📞',
+  'Vocal Entretiens': '🤝',
+};
+
+/** Nom affiché sur Discord : « 📢・annonces » pour un salon texte, « 🔊 Vocal Général » pour un vocal. */
+export function decoratedName(channel: Pick<TargetChannel, 'name' | 'kind'>): string {
+  const emoji = CHANNEL_EMOJIS[channel.name];
+  if (!emoji) return channel.name;
+  return channel.kind === 'text' ? `${emoji}・${channel.name}` : `${emoji} ${channel.name}`;
+}
+
+/** Vrai si le nom contient déjà un émoji (choix fait à la main, à respecter). */
+export function hasEmoji(name: string): boolean {
+  return /\p{Extended_Pictographic}/u.test(name);
+}
+
 /** Rôles autorisés à voir un salon (hors @everyone). */
 export function viewersOf(channel: TargetChannel): RoleKey[] {
   return (Object.keys(channel.access) as (RoleKey | 'everyone')[]).filter(
