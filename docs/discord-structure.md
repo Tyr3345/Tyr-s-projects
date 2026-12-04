@@ -79,7 +79,7 @@ Légende : **L** = lecture seule, **É** = lecture et écriture, **—** = invis
 | Salon | @everyone | Quarantaine | Visiteur | Candidat | Membre | Staff |
 |---|---|---|---|---|---|---|
 | #général, #partage, #screenshots-et-clips | — | — | É | É | É | É |
-| #présentations | — | — | L | É | É | É |
+| #présentations | — | — | L | É | L | É |
 | Vocal Général, Vocal Détente | — | — | É | É | É | É |
 
 ### NOS UNIVERS (réservé aux joueurs)

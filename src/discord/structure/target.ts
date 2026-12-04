@@ -112,7 +112,8 @@ export const TARGET_CATEGORIES: readonly TargetCategory[] = [
     private: false,
     channels: [
       { name: 'général', kind: 'text', access: { ...PUBLIC_W, ...STAFF_W } },
-      { name: 'présentations', kind: 'text', access: { ...PUBLIC_W, visiteur: 'read', ...STAFF_W } },
+      // Seuls les nouveaux (Candidat) et le staff écrivent ; Visiteur et Membre lisent.
+      { name: 'présentations', kind: 'text', access: { visiteur: 'read', candidat: 'write', membre: 'read', ...STAFF_W } },
       { name: 'partage', kind: 'text', access: { ...PUBLIC_W, ...STAFF_W } },
       { name: 'screenshots-et-clips', kind: 'text', access: { ...PUBLIC_W, ...STAFF_W } },
       { name: 'Vocal Général', kind: 'voice', access: { ...PUBLIC_W, ...STAFF_W } },

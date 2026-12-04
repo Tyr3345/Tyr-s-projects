@@ -159,3 +159,14 @@ describe('affichage', () => {
     expect(inviteUrl('123', 8n)).toBe('https://discord.com/oauth2/authorize?client_id=123&scope=bot&permissions=8');
   });
 });
+
+describe('#présentations', () => {
+  it('seuls les candidats et le staff peuvent écrire', () => {
+    const ow = channelOverwrites(find('présentations'));
+    const canWrite = (t: string) => ((ow.find((o) => o.target === t)?.allow ?? 0n) & P.SendMessages) === P.SendMessages;
+    expect(['candidat', 'fondateur', 'administrateur', 'moderateur', 'recruteur'].every(canWrite)).toBe(true);
+    expect(canWrite('membre')).toBe(false);
+    expect(canWrite('visiteur')).toBe(false);
+    expect(ow.find((o) => o.target === 'membre')!.deny & P.SendMessages).toBe(P.SendMessages);
+  });
+});
