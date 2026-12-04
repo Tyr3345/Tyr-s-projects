@@ -1,0 +1,19 @@
+# Instructions pour Claude — Community Hub
+
+## Règles du projet
+- Travailler **par phases** ; présenter le plan et attendre la validation avant de développer la phase suivante.
+- Ne jamais prétendre qu'une connexion Discord, une API ou une intégration Arma 3 fonctionne sans l'avoir vérifiée.
+- **Aucune action sur le vrai serveur Discord** (création, modification, suppression, enregistrement de
+  commandes) et **aucun déploiement VPS** sans autorisation explicite. Tout outil qui écrit sur Discord
+  doit avoir un mode dry-run par défaut.
+- Ne jamais supprimer, renommer ni écraser une ressource Discord existante sans approbation explicite.
+- Rôles Discord ≠ grades militaires RP : les grades vivent en base de données, jamais en rôles.
+- Chroniques de Terrium : **n'inventer aucun élément de lore** ; n'utiliser que les documents fournis.
+- Aucun secret dans le code ni dans Git ; configuration par variables d'environnement (`.env`, exclu de Git).
+- Messages, documentation et rapports en **français**.
+
+## Technique
+- Node.js 22+, TypeScript strict (ESM, `NodeNext`, imports avec extension `.js`), discord.js v14, Vitest.
+- La logique métier reste pure et testable ; seuls les fichiers de `scripts/` et `snapshot.ts` parlent à Discord.
+- Vérifications avant commit : `npm run typecheck` et `npm test`.
+- Cet environnement cloud n'a pas accès à discord.com : les tests réels se font sur la machine de l'utilisateur.
