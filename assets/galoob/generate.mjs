@@ -153,6 +153,7 @@ async function main() {
       const svg = galoobSvg(name);
       await writeFile(join(OUT, `galoob-${name}.svg`), svg);
       await render(page, svg, 512, join(OUT, `galoob-${name}.png`));
+      await render(page, galoobSvg(name, { size: 1024 }), 1024, join(OUT, `galoob-${name}-1024.png`));
     }
     await render(page, galoobSvg('neutre', { size: 1024 }), 1024, join(OUT, 'galoob-icone-1024.png'));
 
