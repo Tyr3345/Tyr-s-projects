@@ -35,3 +35,34 @@ export function readDiscordAuditEnv(source: NodeJS.ProcessEnv = process.env): Di
   }
   return { token, guildId };
 }
+
+export interface BotEnv extends DiscordAuditEnv {
+  readonly databaseUrl: string;
+  /** Lien vers le règlement sur le site (facultatif tant qu'il n'est pas renseigné). */
+  readonly rulesUrl: string | null;
+  /** Version du règlement : à augmenter quand le règlement change. */
+  readonly rulesVersion: string;
+}
+
+/** Configuration du bot permanent (npm run galoob). */
+export function readBotEnv(source: NodeJS.ProcessEnv = process.env): BotEnv {
+  const base = readDiscordAuditEnv(source);
+  const errors: string[] = [];
+  const databaseUrl = source.DATABASE_URL?.trim() ?? '';
+  if (!/^postgres(ql)?:\/\//.test(databaseUrl)) {
+    errors.push('DATABASE_URL doit être une adresse PostgreSQL (elle commence par postgresql://).');
+  }
+  const rawRulesUrl = source.REGLEMENT_URL?.trim() ?? '';
+  let rulesUrl: string | null = null;
+  if (rawRulesUrl !== '') {
+    try {
+      const url = new URL(rawRulesUrl);
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error();
+      rulesUrl = url.toString();
+    } catch {
+      errors.push('REGLEMENT_URL doit être une adresse web (https://…).');
+    }
+  }
+  if (errors.length > 0) throw new ConfigError(`Configuration invalide :\n- ${errors.join('\n- ')}`);
+  return { ...base, databaseUrl, rulesUrl, rulesVersion: source.REGLEMENT_VERSION?.trim() || '1' };
+}

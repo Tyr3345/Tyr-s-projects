@@ -1,0 +1,105 @@
+// Base de données de Galoob (Community Hub).
+// Données personnelles limitées au nécessaire : identifiant Discord, pseudo, dates, statut, consentements.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  // Compatible avec la configuration TypeScript du projet (ESM, NodeNext).
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Statut communautaire (rôles Discord). Sans rapport avec les grades RP.
+enum CommunityStatus {
+  NOUVEAU
+  VISITEUR
+  CANDIDAT
+  MEMBRE
+}
+
+/// Étape du parcours d'intégration d'un joueur.
+enum OnboardingStep {
+  CHOIX
+  REGLEMENT
+  PRESENTATION
+  PERSONNAGE
+  DISPONIBILITES
+  TERMINE
+}
+
+enum ActorType {
+  SYSTEME
+  STAFF
+  MEMBRE
+}
+
+model Member {
+  id               String          @id @default(cuid())
+  discordId        String          @unique
+  /// Dernier pseudo connu (conservé après un départ).
+  username         String
+  joinedAt         DateTime
+  inGuild          Boolean         @default(true)
+  leftAt           DateTime?
+  status           CommunityStatus @default(NOUVEAU)
+  step             OnboardingStep  @default(CHOIX)
+  /// Message de bienvenue personnel dans #bienvenue (supprimé une fois le choix fait).
+  welcomeMessageId String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  rulesAcceptances RulesAcceptance[]
+  departures       Departure[]
+}
+
+/// Acceptation explicite du règlement (une ligne par version acceptée).
+model RulesAcceptance {
+  id         String   @id @default(cuid())
+  memberId   String
+  member     Member   @relation(fields: [memberId], references: [id])
+  version    String
+  acceptedAt DateTime @default(now())
+
+  @@unique([memberId, version])
+}
+
+/// Départ du serveur Discord. Ne supprime aucune donnée RP ni historique.
+model Departure {
+  id                String    @id @default(cuid())
+  memberId          String
+  member            Member    @relation(fields: [memberId], references: [id])
+  leftAt            DateTime
+  username          String
+  roles             String[]
+  /// Vrai si le départ a été constaté au redémarrage du bot (date approximative).
+  detectedOnStartup Boolean   @default(false)
+  reason            String?
+  reasonByDiscordId String?
+  reasonAt          DateTime?
+  messageId         String?
+  createdAt         DateTime  @default(now())
+}
+
+/// Journal d'audit des actions (qui, quoi, quand).
+model AuditLog {
+  id              String    @id @default(cuid())
+  actorType       ActorType
+  actorDiscordId  String?
+  action          String
+  targetDiscordId String?
+  details         Json?
+  createdAt       DateTime  @default(now())
+
+  @@index([targetDiscordId])
+}
+
+/// Réglages internes du bot (ex. identifiant du message d'accueil).
+model BotSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
