@@ -42,22 +42,28 @@ la campagne sur le site**.
 La partie Discord peut être faite tout de suite ; l'envoi au site attend la route définitive
 (voir [api-site-pour-galoob.md](api-site-pour-galoob.md)).
 
+**But (précisé le 21/12/2026) :** enregistrer sur le site la présence d'une personne **seulement quand
+elle a été validée** dans le message de validation de Galoob. Le site compte ces présences
+(page « Votes & récompenses » : paliers, par exemple 10 présences = +1 CR — taux fixés par le site, pas par Galoob).
+
 **Fonctionnement proposé :**
-1. Un membre du staff autorisé tape `/operation` : un formulaire demande le titre, la date et l'heure,
-   et une description. Galoob montre un **aperçu** (visible uniquement par lui) avec un bouton « Publier ».
-2. Galoob publie l'annonce avec trois boutons : **Présent**, **Absent**, **Incertain**. Le message affiche
-   en direct le nombre et la liste des réponses.
-3. Chacun peut **changer d'avis** jusqu'à l'heure de l'opération ; les votes se ferment ensuite
-   automatiquement.
-4. Chaque vote est **enregistré dans la base de Galoob** (historique conservé), puis **envoyé au site** quand
-   la route sera prête. Si le site ne répond pas, Galoob réessaie plus tard : aucun vote n'est perdu, et
-   un vote n'est jamais envoyé deux fois.
+1. **Annonce.** Un membre du staff autorisé tape `/operation` : titre, date et heure, description. Galoob
+   montre un aperçu, puis publie l'annonce avec trois boutons **Présent / Absent / Incertain**. Le message
+   affiche les réponses en direct ; on peut changer d'avis jusqu'à l'heure de l'opération.
+2. **Message de validation.** Après l'opération, Galoob envoie dans un salon privé du staff un message
+   listant les personnes inscrites « Présent ». Le staff coche ou décoche chaque personne, peut **ajouter**
+   quelqu'un venu sans s'inscrire, puis clique sur **Valider les présences**.
+3. **Envoi au site.** Pour chaque personne validée, Galoob appelle
+   `POST /api/bot-discord/voter/{idDiscord}` :
+   - `204` → présence enregistrée sur le site ;
+   - `404` → aucun compte du site lié à ce Discord : Galoob le signale au staff, rien n'est perdu.
+4. **Jamais deux fois.** Galoob garde en base chaque présence validée (une seule par personne et par
+   opération). Revalider ou recliquer n'envoie rien en double. Si le site ne répond pas, Galoob réessaie
+   plus tard.
 5. Le staff peut **reporter ou annuler** une opération ; les personnes ayant répondu sont prévenues.
-6. Le vote est une **intention**, pas une présence réelle : la présence effective (et d'éventuels points)
-   sera confirmée par le staff après l'opération, dans une étape ultérieure.
 
-**À ne pas confondre :** le droit de créer une annonce est un **rôle communautaire Discord**, pas un grade RP.
-Les opérations Halo et Terrium restent séparées.
+**À ne pas confondre :** le droit de publier ou de valider est un **rôle communautaire Discord**, pas un
+grade RP. Les opérations Halo et Terrium restent séparées.
 
-**Questions ouvertes :** qui peut publier une annonce, dans quel salon, qui peut voter, et faut-il un rappel
-avant l'opération.
+**Questions ouvertes :** qui peut publier et valider, dans quel salon publier, dans quel salon valider, qui peut
+répondre à l'annonce, faut-il un rappel avant l'opération.

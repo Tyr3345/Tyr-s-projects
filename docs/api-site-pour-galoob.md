@@ -13,19 +13,16 @@ qui existe déjà, on s'alignera côté bot.
 Le site stocke déjà l'identifiant Discord de ses utilisateurs : les recherches se font directement par
 identifiant Discord (jamais par pseudo).
 
-**Usage (précisé le 21/12/2026) :** il s'agit du **vote de présence aux opérations**.
+**Usage (précisé le 21/12/2026) :** Galoob appelle cette route pour chaque personne dont la **présence à une
+opération a été validée par le staff**. Le site compte ces présences (page « Votes & récompenses »). Galoob
+garantit de son côté qu'une présence n'est envoyée qu'une fois par personne et par opération.
 
 **Encore à préciser :**
 - l'URL de base de l'API : le site est `https://www.jetonpeche.fr/` (fourni le 21/12/2026), mais l'adresse
   exacte de l'API (par exemple `https://www.jetonpeche.fr/api/...`) reste à confirmer, car l'API tourne pour l'instant
   dans un Docker inaccessible depuis l'extérieur ;
 - le mécanisme de protection (en-tête et jeton) ;
-- **quelle opération** : la route ne reçoit que l'identifiant Discord, le site ne peut donc pas savoir
-  pour quelle opération la personne a voté (proposition : `POST /api/bot-discord/operations/{idOperation}/presence/{idDiscord}`) ;
-- **la réponse** : présent seulement, ou aussi absent / incertain ?
-- **changer d'avis** : comment annuler ou modifier un vote ?
-- **vote envoyé deux fois** : ignoré ou compté deux fois ?
-- **où se fait le vote** aujourd'hui (sondage Discord, événement Discord, autre) — côté communauté.
+- **appel envoyé deux fois** (par exemple après une coupure réseau) : le site le compte-t-il deux fois ?
 
 ## En bref
 
