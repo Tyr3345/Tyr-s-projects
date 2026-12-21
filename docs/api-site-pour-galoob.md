@@ -4,6 +4,18 @@
 **Statut :** proposition à discuter. Les noms de routes et de champs sont des suggestions : adapte-les à ce
 qui existe déjà, on s'alignera côté bot.
 
+## Routes confirmées par le développeur du site
+
+| Date | Route | Réponses | Remarques |
+|---|---|---|---|
+| 21/12/2026 | `POST /api/bot-discord/voter/{idDiscord}` | `204` enregistré · `404` aucun compte lié à cet identifiant Discord | Même URL de base et même protection que le reste de l'API |
+
+Le site stocke déjà l'identifiant Discord de ses utilisateurs : les recherches se font directement par
+identifiant Discord (jamais par pseudo).
+
+**Encore à préciser :** l'URL de base, le mécanisme de protection (en-tête et jeton), la **source du vote**
+(sondage Discord ou site de classement) et le comportement en cas de vote envoyé deux fois.
+
 ## En bref
 
 Le bot n'a besoin que de **lire** quelques informations, et d'**une seule écriture** (lier un compte Discord).
