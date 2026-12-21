@@ -13,8 +13,16 @@ qui existe déjà, on s'alignera côté bot.
 Le site stocke déjà l'identifiant Discord de ses utilisateurs : les recherches se font directement par
 identifiant Discord (jamais par pseudo).
 
-**Encore à préciser :** l'URL de base, le mécanisme de protection (en-tête et jeton), la **source du vote**
-(sondage Discord ou site de classement) et le comportement en cas de vote envoyé deux fois.
+**Usage (précisé le 21/12/2026) :** il s'agit du **vote de présence aux opérations**.
+
+**Encore à préciser :**
+- l'URL de base et le mécanisme de protection (en-tête et jeton) ;
+- **quelle opération** : la route ne reçoit que l'identifiant Discord, le site ne peut donc pas savoir
+  pour quelle opération la personne a voté (proposition : `POST /api/bot-discord/operations/{idOperation}/presence/{idDiscord}`) ;
+- **la réponse** : présent seulement, ou aussi absent / incertain ?
+- **changer d'avis** : comment annuler ou modifier un vote ?
+- **vote envoyé deux fois** : ignoré ou compté deux fois ?
+- **où se fait le vote** aujourd'hui (sondage Discord, événement Discord, autre) — côté communauté.
 
 ## En bref
 
