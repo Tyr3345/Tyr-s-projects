@@ -33,3 +33,31 @@ la campagne sur le site**.
 3. Faut-il un **rappel automatique** si le candidat ne s'est pas inscrit après quelques jours ? Si oui,
    au bout de combien de jours, et combien de rappels au maximum ?
 4. Adresse de la page d'inscription à la campagne sur le site.
+
+---
+
+## Annonces d'opérations et vote de présence
+
+**Demandé le :** 21 décembre 2026 · **État :** proposition en attente de validation (rien n'est programmé).
+La partie Discord peut être faite tout de suite ; l'envoi au site attend la route définitive
+(voir [api-site-pour-galoob.md](api-site-pour-galoob.md)).
+
+**Fonctionnement proposé :**
+1. Un membre du staff autorisé tape `/operation` : un formulaire demande le titre, la date et l'heure,
+   et une description. Galoob montre un **aperçu** (visible uniquement par lui) avec un bouton « Publier ».
+2. Galoob publie l'annonce avec trois boutons : **Présent**, **Absent**, **Incertain**. Le message affiche
+   en direct le nombre et la liste des réponses.
+3. Chacun peut **changer d'avis** jusqu'à l'heure de l'opération ; les votes se ferment ensuite
+   automatiquement.
+4. Chaque vote est **enregistré dans la base de Galoob** (historique conservé), puis **envoyé au site** quand
+   la route sera prête. Si le site ne répond pas, Galoob réessaie plus tard : aucun vote n'est perdu, et
+   un vote n'est jamais envoyé deux fois.
+5. Le staff peut **reporter ou annuler** une opération ; les personnes ayant répondu sont prévenues.
+6. Le vote est une **intention**, pas une présence réelle : la présence effective (et d'éventuels points)
+   sera confirmée par le staff après l'opération, dans une étape ultérieure.
+
+**À ne pas confondre :** le droit de créer une annonce est un **rôle communautaire Discord**, pas un grade RP.
+Les opérations Halo et Terrium restent séparées.
+
+**Questions ouvertes :** qui peut publier une annonce, dans quel salon, qui peut voter, et faut-il un rappel
+avant l'opération.
