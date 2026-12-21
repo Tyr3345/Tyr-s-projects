@@ -16,7 +16,10 @@ identifiant Discord (jamais par pseudo).
 **Usage (précisé le 21/12/2026) :** il s'agit du **vote de présence aux opérations**.
 
 **Encore à préciser :**
-- l'URL de base et le mécanisme de protection (en-tête et jeton) ;
+- l'URL de base de l'API : le site est `https://www.jetonpeche.fr/` (fourni le 21/12/2026), mais l'adresse
+  exacte de l'API (par exemple `https://www.jetonpeche.fr/api/...`) reste à confirmer, car l'API tourne pour l'instant
+  dans un Docker inaccessible depuis l'extérieur ;
+- le mécanisme de protection (en-tête et jeton) ;
 - **quelle opération** : la route ne reçoit que l'identifiant Discord, le site ne peut donc pas savoir
   pour quelle opération la personne a voté (proposition : `POST /api/bot-discord/operations/{idOperation}/presence/{idDiscord}`) ;
 - **la réponse** : présent seulement, ou aussi absent / incertain ?
