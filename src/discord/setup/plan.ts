@@ -183,5 +183,5 @@ export function fullSetupPermissions(): bigint {
 }
 
 export function inviteUrl(applicationId: string, permissions: bigint): string {
-  return `https://discord.com/oauth2/authorize?client_id=${applicationId}&scope=bot&permissions=${permissions}`;
+  return `https://discord.com/oauth2/authorize?client_id=${applicationId}&scope=bot%20applications.commands&permissions=${permissions}`;
 }

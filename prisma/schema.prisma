@@ -103,3 +103,97 @@ model BotSetting {
   value     String
   updatedAt DateTime @updatedAt
 }
+
+// ---------------------------------------------------------------------------------------------------------
+// Opérations : annonce, réponses (intention), présences validées par le staff, envoi au site.
+// ---------------------------------------------------------------------------------------------------------
+
+/// Univers de jeu. Les données de chaque univers restent séparées.
+enum Universe {
+  HALO
+  TERRIUM
+}
+
+enum OperationStatus {
+  /// Aperçu vu par l'auteur, pas encore publié.
+  BROUILLON
+  /// Annoncée : les réponses sont ouvertes jusqu'à l'heure de début.
+  OUVERTE
+  /// L'heure de début est passée : réponses closes, présences à valider par le staff.
+  TERMINEE
+  ANNULEE
+}
+
+/// Réponse à une annonce. C'est une intention, pas une présence réelle.
+enum PresenceAnswer {
+  PRESENT
+  ABSENT
+  INCERTAIN
+}
+
+/// Envoi d'une présence validée au site.
+enum SiteSyncStatus {
+  /// Pas encore envoyée (site non configuré ou injoignable) : Galoob réessaiera.
+  EN_ATTENTE
+  /// Le site a répondu 204.
+  ENVOYEE
+  /// Le site a répondu 404 : aucun compte du site lié à cet identifiant Discord.
+  AUCUN_COMPTE
+  /// Réponse incertaine (délai dépassé, erreur du site) : peut-être enregistrée. Jamais renvoyée
+  /// automatiquement, pour ne pas compter une présence deux fois. À vérifier par le staff.
+  A_VERIFIER
+}
+
+model Operation {
+  id                 String          @id @default(cuid())
+  universe           Universe        @default(HALO)
+  title              String
+  description        String?
+  startsAt           DateTime
+  status             OperationStatus @default(BROUILLON)
+  createdByDiscordId String
+  /// Message d'annonce (salon des opérations) et fiche staff (salon du staff).
+  announceMessageId  String?
+  staffMessageId     String?
+  reminderSentAt     DateTime?
+  closedAt           DateTime?
+  cancelledAt        DateTime?
+  /// Sélection en cours dans le message de validation (liste d'identifiants Discord par menu).
+  validationDraft    Json?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  responses   OperationResponse[]
+  attendances OperationAttendance[]
+
+  @@index([status, startsAt])
+}
+
+model OperationResponse {
+  id          String         @id @default(cuid())
+  operationId String
+  operation   Operation      @relation(fields: [operationId], references: [id])
+  discordId   String
+  answer      PresenceAnswer
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([operationId, discordId])
+}
+
+/// Présence validée par le staff. Une seule par personne et par opération : jamais envoyée deux fois au site.
+model OperationAttendance {
+  id                    String         @id @default(cuid())
+  operationId           String
+  operation             Operation      @relation(fields: [operationId], references: [id])
+  discordId             String
+  validatedByDiscordId  String
+  validatedAt           DateTime       @default(now())
+  siteStatus            SiteSyncStatus @default(EN_ATTENTE)
+  siteAttempts          Int            @default(0)
+  siteLastError         String?
+  siteSentAt            DateTime?
+
+  @@unique([operationId, discordId])
+  @@index([siteStatus])
+}

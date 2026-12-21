@@ -156,7 +156,7 @@ describe('affichage', () => {
   });
 
   it('le lien d\'invitation contient les bonnes permissions', () => {
-    expect(inviteUrl('123', 8n)).toBe('https://discord.com/oauth2/authorize?client_id=123&scope=bot&permissions=8');
+    expect(inviteUrl('123', 8n)).toBe('https://discord.com/oauth2/authorize?client_id=123&scope=bot%20applications.commands&permissions=8');
   });
 });
 

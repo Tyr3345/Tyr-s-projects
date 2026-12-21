@@ -13,7 +13,7 @@ Chroniques de Terrium).
 
 | Commande | Effet |
 |---|---|
-| `npm run galoob` | **Galoob en permanence** : accueil, choix Visiteur / Candidat, règlement, départs (Ctrl+C pour arrêter) |
+| `npm run galoob` | **Galoob en permanence** : accueil, choix Visiteur / Candidat, règlement, départs, opérations (`/operation`) (Ctrl+C pour arrêter) |
 | `npm run db:preparer` | Prépare la base de données (à lancer après chaque mise à jour) |
 | `npm run discord:verifier` | Lecture seule : compare le serveur au plan et écrit un rapport dans `reports/` |
 | `npm run discord:simuler` | Affiche ce qui serait créé. **Ne modifie rien.** Affiche le lien d'invitation si le bot n'est pas sur le serveur |

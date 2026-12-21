@@ -38,9 +38,14 @@ la campagne sur le site**.
 
 ## Annonces d'opérations et vote de présence
 
-**Demandé le :** 21 décembre 2026 · **État :** proposition en attente de validation (rien n'est programmé).
-La partie Discord peut être faite tout de suite ; l'envoi au site attend la route définitive
-(voir [api-site-pour-galoob.md](api-site-pour-galoob.md)).
+**Demandé le :** 21 décembre 2026 · **État :** programmé le 21/12/2026 (guide : GUIDE-GALOOB.md, section
+« Opérations »). Partie Discord non encore essayée sur le vrai serveur ; envoi au site en attente de l'adresse
+de l'API et de la protection (voir [api-site-pour-galoob.md](api-site-pour-galoob.md)).
+
+**Choix validés le 21/12/2026 :** publication, report, annulation et validation par le Fondateur et les
+Administrateurs ; annonces dans un nouveau salon #opérations (seul Galoob y écrit) ; fiche de suivi et
+validation dans #staff ; réponses réservées aux membres (et au staff) ; rappel privé une heure avant aux
+Présent / Incertain. Opérations Halo uniquement pour l'instant.
 
 **But (précisé le 21/12/2026) :** enregistrer sur le site la présence d'une personne **seulement quand
 elle a été validée** dans le message de validation de Galoob. Le site compte ces présences
@@ -65,5 +70,5 @@ elle a été validée** dans le message de validation de Galoob. Le site compte 
 **À ne pas confondre :** le droit de publier ou de valider est un **rôle communautaire Discord**, pas un
 grade RP. Les opérations Halo et Terrium restent séparées.
 
-**Questions ouvertes :** qui peut publier et valider, dans quel salon publier, dans quel salon valider, qui peut
-répondre à l'annonce, faut-il un rappel avant l'opération.
+**Questions ouvertes :** opérations Terrium (plus tard, séparées) ; ce que devient une présence « à vérifier »
+selon la réponse du développeur du site sur les appels envoyés deux fois.

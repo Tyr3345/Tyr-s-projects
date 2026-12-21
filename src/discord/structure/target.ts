@@ -125,6 +125,12 @@ export const TARGET_CATEGORIES: readonly TargetCategory[] = [
     private: false,
     channels: [
       { name: 'arma3-halo', kind: 'text', access: { candidat: 'read', membre: 'write', ...STAFF_W } },
+      // Annonces d'opérations Halo : seul Galoob écrit ; on répond avec les boutons (pas besoin d'écrire).
+      {
+        name: 'opérations',
+        kind: 'text',
+        access: { candidat: 'read', membre: 'read', fondateur: 'read', administrateur: 'read', moderateur: 'read', recruteur: 'read' },
+      },
       { name: 'chroniques-de-terrium', kind: 'text', access: { terrium: 'write', ...STAFF_W } },
       {
         name: 'Vocal Opérations-et-événements',
@@ -188,6 +194,7 @@ export const CHANNEL_EMOJIS: Readonly<Record<string, string>> = {
   'Vocal Général': '🔊',
   'Vocal Détente': '☕',
   'arma3-halo': '🪖',
+  'opérations': '📅',
   'chroniques-de-terrium': '📜',
   'Vocal Opérations-et-événements': '🎯',
   recrutement: '📝',

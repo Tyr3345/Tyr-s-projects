@@ -86,6 +86,7 @@ Légende : **L** = lecture seule, **É** = lecture et écriture, **—** = invis
 | Salon | Visiteur | Candidat | Membre | Terrium | Staff |
 |---|---|---|---|---|---|
 | #arma3-halo | — | L *(à confirmer)* | É | — | É |
+| #opérations (annonces de Galoob, réponses par boutons) | — | L | L | — | L |
 | #chroniques-de-terrium | — | — | — *(à confirmer)* | É | É |
 | Vocal Opérations-et-événements | — | — | É | É | É |
 

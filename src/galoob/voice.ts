@@ -101,6 +101,106 @@ export const voice = {
     reasonBy: (mention: string, date: string) => `par ${mention}, le ${date}`,
   },
 
+  operations: {
+    commandDescription: 'Annoncer une opération (staff)',
+    modalTitle: 'Nouvelle opération',
+    fieldTitle: 'Titre de l\'opération',
+    fieldDate: 'Date et heure (heure de Paris)',
+    fieldDatePlaceholder: 'ex. 24/12/2026 21:00',
+    fieldDescription: 'Description (facultatif)',
+    dateErrors: {
+      format: (typed: string) =>
+        `Format de date non reconnu : « ${typed} ». Utilisez par exemple \`24/12/2026 21:00\`. Les calendriers humains restent un mystère, même pour moi.`,
+      invalide: (typed: string) => `Cette date n'existe pas : « ${typed} ». J'ai vérifié deux fois. ~~Trois.~~`,
+      passee: (typed: string) => `« ${typed} » est déjà passé. L'ONI maîtrise beaucoup de choses, mais pas encore le voyage dans le temps.`,
+    },
+    titleMissing: 'Une opération sans titre ? Même les opérations secrètes en ont un.',
+    previewIntro: 'Aperçu de l\'annonce. Elle n\'est visible que par vous ~~et par moi~~ pour l\'instant.',
+    publish: 'Publier l\'annonce',
+    discard: 'Abandonner',
+    discarded: 'Brouillon abandonné. Je l\'archive quand même. Par habitude.',
+    published: (link: string) => `Annonce publiée : ${link}. La fiche de suivi est dans le salon du staff.`,
+    alreadyPublished: 'Cette annonce a déjà été publiée, abandonnée, ou son heure est passée.',
+    channelsMissing: 'Il me manque le salon #opérations ou le salon #staff. Lancez « npm run discord:construire » pour créer #opérations.',
+
+    announceTitle: (title: string) => `OPÉRATION — ${title}`,
+    fieldWhen: 'Début',
+    fieldPresent: (n: number) => `✅ Présents (${n})`,
+    fieldUncertain: (n: number) => `❔ Incertains (${n})`,
+    fieldAbsent: (n: number) => `❌ Absents (${n})`,
+    nobody: '—',
+    more: (n: number) => `… et ${n} autre(s)`,
+    footerOpen: 'Répondez avec les boutons. Vous pouvez changer d\'avis jusqu\'au début de l\'opération.',
+    footerClosed: 'Réponses closes. Les présences seront validées par le staff.',
+    footerCancelled: 'Opération annulée.',
+    cancelledTitle: (title: string) => `OPÉRATION ANNULÉE — ${title}`,
+    present: 'Présent',
+    uncertain: 'Incertain',
+    absent: 'Absent',
+
+    answered: {
+      PRESENT: 'Présence notée. Je compte sur vous. Littéralement : je compte tout.',
+      INCERTAIN: 'Réponse « incertain » notée. L\'incertitude est humaine. Je la note quand même.',
+      ABSENT: 'Absence notée. Elle sera ~~retenue contre vous~~ simplement enregistrée.',
+    },
+    closed: 'Les réponses à cette opération sont closes.',
+    notFound: 'Opération introuvable. Elle était peut-être ~~classifiée~~ archivée.',
+    membersOnly: 'Seuls les membres peuvent répondre aux opérations. Les candidats peuvent consulter l\'annonce.',
+
+    staffTitle: (title: string) => `Suivi d'opération — ${title}`,
+    staffOpen: 'Réponses ouvertes jusqu\'au début de l\'opération.',
+    reschedule: 'Reporter',
+    cancel: 'Annuler l\'opération',
+    cancelConfirm: 'Confirmer l\'annulation',
+    cancelQuestion: 'Annuler cette opération ? Les personnes ayant répondu seront prévenues. Les réponses restent archivées.',
+    cancelledDone: 'Opération annulée. Les personnes ayant répondu ont été prévenues.',
+    rescheduleModalTitle: 'Reporter l\'opération',
+    rescheduledDone: (date: string) => `Opération reportée au ${date}. Les personnes ayant répondu ont été prévenues.`,
+    notOpen: 'Cette opération n\'est plus ouverte : impossible de la modifier.',
+
+    validationTitle: (title: string) => `Validation des présences — ${title}`,
+    validationHelp: [
+      'L\'opération a commencé : les réponses sont closes.',
+      'Les personnes inscrites **Présent** sont présélectionnées ci-dessous. Retirez celles qui ne sont pas venues,',
+      'ajoutez celles venues sans s\'inscrire, puis cliquez sur **Valider les présences**.',
+      'Seules les présences validées sont envoyées au site, une seule fois par personne.',
+    ].join('\n'),
+    selectPlaceholder: (i: number) => `Présences — liste ${i}`,
+    validate: 'Valider les présences',
+    validated: (added: number, notRemoved: number) =>
+      [
+        `${added} présence(s) ajoutée(s).`,
+        notRemoved > 0
+          ? `${notRemoved} présence(s) déjà validée(s) ont été retirées de la sélection : elles sont conservées, car elles ont peut-être déjà été envoyées au site.`
+          : '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    nothingToValidate: 'Aucune nouvelle présence à valider.',
+    selectionSaved: 'Sélection mémorisée.',
+    fieldValidated: (n: number) => `Présences validées (${n})`,
+    siteStatus: {
+      EN_ATTENTE: '⏳ en attente d\'envoi au site',
+      ENVOYEE: '✅ enregistrée sur le site',
+      AUCUN_COMPTE: '⚠️ aucun compte du site lié',
+      A_VERIFIER: '❓ à vérifier sur le site',
+    } as Record<string, string>,
+    siteNotConfigured: 'La liaison avec le site n\'est pas encore configurée : les présences validées attendent et partiront dès qu\'elle le sera.',
+    siteLastError: (e: string) => `Dernière erreur : ${e}`,
+    retryNoAccount: 'Renvoyer « aucun compte »',
+    retryToCheck: 'Renvoyer « à vérifier »',
+    retryToCheckWarning:
+      'Attention : une présence « à vérifier » a peut-être déjà été enregistrée par le site. Ne la renvoyez qu\'après avoir constaté sur le site qu\'elle manque, sinon elle risque de compter deux fois.',
+    retryConfirm: 'Je confirme, renvoyer',
+    requeued: (n: number) => (n > 0 ? `${n} présence(s) remise(s) en file d'envoi.` : 'Aucune présence à renvoyer.'),
+
+    reminder: (title: string, when: string, link: string) =>
+      `⏰ Rappel : l'opération **${title}** commence ${when}. ${link}\nVotre présence est attendue. Enfin, si vous avez répondu « présent ». ~~Je vérifierai.~~`,
+    cancelledDm: (title: string, date: string) => `L'opération **${title}** prévue le ${date} est annulée. Vos plans sont libérés. Les miens ne le sont jamais.`,
+    rescheduledDm: (title: string, when: string, link: string) =>
+      `L'opération **${title}** est reportée : elle commence désormais ${when}. Vous pouvez mettre à jour votre réponse : ${link}`,
+  },
+
   denied: 'Accès refusé. Votre niveau d\'habilitation est insuffisant. Rien de personnel.',
   error: 'Anomalie détectée. Ce n\'est pas un bug, c\'est ~~une fonctionnalité~~ un incident en cours d\'analyse. Réessayez dans un instant.',
 

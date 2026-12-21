@@ -1,13 +1,17 @@
 import { Client, Events, GatewayIntentBits, MessageFlags, Partials, type GuildMember, type Interaction } from 'discord.js';
 import type { BotEnv } from '../config/env.js';
 import { createDb } from '../db/client.js';
+import { fullSetupPermissions, inviteUrl } from '../discord/setup/plan.js';
 import { normalizeName } from '../discord/structure/target.js';
 import { voice } from '../galoob/voice.js';
 import { DepartureService } from '../modules/departures/service.js';
 import { OnboardingService, statusFromRoles } from '../modules/onboarding/service.js';
+import { OperationService } from '../modules/operations/service.js';
+import { SiteClient } from '../site/client.js';
 import { resolveResources, type BotContext } from './context.js';
 import { announceDeparture, DEPARTURE_IDS, onMemberLeave, onReasonButton, onReasonModal } from './departures.js';
 import { logRh } from './logs.js';
+import { OPERATION_COMMAND, OPERATION_PREFIX, onOperationCommand, registerOperationCommand, routeOperationInteraction, runOperationTasks } from './operations.js';
 import { ensureWelcomePanel, IDS, onAcceptRulesButton, onMemberJoin, onPlayerButton, onVisitorButton } from './onboarding.js';
 
 /**
@@ -33,6 +37,17 @@ export async function startGaloob(env: BotEnv): Promise<{ stop: () => Promise<vo
   });
 
   let ctx: BotContext | null = null;
+  let timer: NodeJS.Timeout | null = null;
+  let tasksRunning = false;
+  const tick = () => {
+    if (!ctx || tasksRunning) return;
+    tasksRunning = true;
+    runOperationTasks(ctx)
+      .catch((e: unknown) => report('tâches des opérations', e))
+      .finally(() => {
+        tasksRunning = false;
+      });
+  };
 
   client.once(Events.ClientReady, async (ready) => {
     try {
@@ -48,11 +63,23 @@ export async function startGaloob(env: BotEnv): Promise<{ stop: () => Promise<vo
         guild,
         onboarding: new OnboardingService(db),
         departures: new DepartureService(db),
+        operations: new OperationService(db),
+        site: env.siteApi ? new SiteClient(env.siteApi) : null,
         channels,
         roles,
       };
       await ensureWelcomePanel(ctx);
       await catchUp(ctx);
+      await registerOperationCommand(ctx).then(
+        () => console.log('Commande /operation disponible sur le serveur.'),
+        (e: unknown) => {
+          report('enregistrement de la commande /operation', e);
+          console.warn(`   Réinvitez Galoob avec ce lien (il garde ses rôles), puis relancez-le :\n\n   ${inviteUrl(ready.user.id, fullSetupPermissions())}\n`);
+        },
+      );
+      console.log(env.siteApi ? 'Liaison avec le site : configurée (non vérifiée tant qu\'aucune présence n\'est envoyée).' : 'Liaison avec le site : non configurée, les présences validées attendront.');
+      tick();
+      timer = setInterval(tick, 60_000);
       console.log('✅ Galoob est en ligne. Laissez cette fenêtre ouverte ; Ctrl+C pour l\'arrêter.');
     } catch (error) {
       console.error('Erreur au démarrage :', error instanceof Error ? error.message : error);
@@ -85,6 +112,7 @@ export async function startGaloob(env: BotEnv): Promise<{ stop: () => Promise<vo
 
   return {
     stop: async () => {
+      if (timer) clearInterval(timer);
       await client.destroy();
       await db.$disconnect();
     },
@@ -94,6 +122,14 @@ export async function startGaloob(env: BotEnv): Promise<{ stop: () => Promise<vo
 async function route(ctx: BotContext, interaction: Interaction): Promise<void> {
   if (!interaction.inCachedGuild() || interaction.guildId !== ctx.env.guildId) return;
   const member: GuildMember = interaction.member;
+
+  if (interaction.isChatInputCommand()) {
+    if (interaction.commandName === OPERATION_COMMAND) return onOperationCommand(ctx, interaction, member);
+    return;
+  }
+  if ((interaction.isButton() || interaction.isModalSubmit() || interaction.isUserSelectMenu()) && interaction.customId.startsWith(OPERATION_PREFIX)) {
+    return routeOperationInteraction(ctx, interaction, member);
+  }
 
   if (interaction.isButton()) {
     const id = interaction.customId;

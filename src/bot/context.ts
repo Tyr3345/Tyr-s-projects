@@ -3,10 +3,17 @@ import type { BotEnv } from '../config/env.js';
 import { normalizeName } from '../discord/structure/target.js';
 import type { DepartureService } from '../modules/departures/service.js';
 import type { OnboardingService } from '../modules/onboarding/service.js';
+import type { OperationService } from '../modules/operations/service.js';
+import type { SiteClient } from '../site/client.js';
 import type { Db } from '../db/client.js';
 
 /** Rôles autorisés à gérer les départs (ajout de motif). */
 export const DEPARTURE_STAFF = ['fondateur', 'administrateur', 'recruteur'] as const;
+
+/** Rôles autorisés à publier, reporter, annuler une opération et valider les présences (rôles Discord, pas des grades RP). */
+export const OPERATION_STAFF = ['fondateur', 'administrateur'] as const;
+/** Rôles pouvant répondre à une annonce d'opération. */
+export const OPERATION_VOTERS = ['membre', 'fondateur', 'administrateur', 'moderateur', 'recruteur'] as const;
 
 export interface BotContext {
   readonly env: BotEnv;
@@ -14,10 +21,15 @@ export interface BotContext {
   readonly guild: Guild;
   readonly onboarding: OnboardingService;
   readonly departures: DepartureService;
+  readonly operations: OperationService;
+  /** `null` tant que la liaison avec le site n'est pas configurée. */
+  readonly site: SiteClient | null;
   readonly channels: {
     readonly welcome: TextChannel | null;
     readonly departures: TextChannel | null;
     readonly rhLogs: TextChannel | null;
+    readonly operations: TextChannel | null;
+    readonly staff: TextChannel | null;
   };
   readonly roles: {
     readonly visitor: Role | null;
@@ -43,7 +55,13 @@ export async function resolveResources(guild: Guild): Promise<{ channels: BotCon
   };
 
   return {
-    channels: { welcome: text('bienvenue'), departures: text('départs'), rhLogs: text('logs-rh') },
+    channels: {
+      welcome: text('bienvenue'),
+      departures: text('départs'),
+      rhLogs: text('logs-rh'),
+      operations: text('opérations'),
+      staff: text('staff'),
+    },
     roles: { visitor: role('Visiteur'), candidate: role('Candidat') },
     missing,
   };

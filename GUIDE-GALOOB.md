@@ -1,4 +1,4 @@
-# Guide — faire vivre Galoob (accueil, règlement, départs)
+# Guide — faire vivre Galoob (accueil, règlement, départs, opérations)
 
 Suite du [GUIDE-DEMARRAGE.md](GUIDE-DEMARRAGE.md). Comptez **15 minutes** la première fois.
 Galoob restera en ligne **tant que la fenêtre noire est ouverte** sur votre PC.
@@ -15,6 +15,9 @@ Galoob restera en ligne **tant que la fenêtre noire est ouverte** sur votre PC.
 - Résumé de tout cela dans **#logs-rh**.
 - Au démarrage : enregistre les membres déjà présents (sans les déranger) et signale les départs survenus
   pendant que votre PC était éteint.
+
+- **Opérations** : annonces avec réponses Présent / Incertain / Absent, rappel, validation des présences par
+  le staff et envoi au site (détails dans la section « Opérations » plus bas).
 
 Pas encore dans cette version : présentation, création du personnage, dossier, validation, entretiens.
 
@@ -101,6 +104,50 @@ Les réponses de Galoob aux boutons ne sont visibles **que par la personne qui c
 
 ---
 
+## Opérations (nouveau)
+
+### Mise en place (une seule fois)
+
+1. Mettez le projet à jour (Étape 1). Dans `.env.example`, trois nouvelles lignes `SITE_API_…` : recopiez-les à la
+   fin de votre `.env` **en les laissant vides** pour l'instant.
+2. Dans la fenêtre noire : `npm install`, puis `npm run db:preparer` (ajoute les tables des opérations).
+3. `npm run discord:simuler` : la simulation doit proposer **un seul ajout**, le salon **#📅・opérations**.
+   Si c'est bien le cas : `npm run discord:construire` et tapez `OUI`. Rien d'existant n'est modifié.
+4. `npm run galoob`. La fenêtre doit afficher **« Commande /operation disponible sur le serveur. »**
+   Si elle signale un problème d'enregistrement de la commande, elle affiche un lien : ouvrez-le pour réinviter
+   Galoob (il n'est pas expulsé, ses rôles restent), puis relancez `npm run galoob`.
+
+### Utilisation
+
+1. **Annoncer** (Fondateur et Administrateurs) : dans n'importe quel salon, tapez `/operation`. Un formulaire
+   demande le titre, la date (heure de Paris, par exemple `24/12/2026 21:00`) et une description. Galoob montre
+   un aperçu visible par vous seul : **Publier l'annonce** ou **Abandonner**.
+2. **Répondre** (membres et staff) : boutons **Présent / Incertain / Absent** sous l'annonce dans #opérations.
+   On peut changer d'avis jusqu'à l'heure de début. Les candidats voient l'annonce mais ne peuvent pas répondre.
+3. **Suivi** : une fiche apparaît dans **#staff** avec les compteurs et les boutons **Reporter** et
+   **Annuler l'opération** (les personnes ayant répondu sont prévenues en message privé).
+4. **Rappel** : une heure avant, message privé aux personnes ayant répondu Présent ou Incertain.
+5. **Validation** : à l'heure de début, les réponses se ferment et la fiche dans #staff devient le
+   **message de validation**. Les « Présent » sont présélectionnés : retirez les absents, ajoutez les personnes
+   venues sans s'inscrire, puis **Valider les présences**. Vous pourrez encore ajouter un oubli plus tard.
+6. **Envoi au site** : chaque présence validée est envoyée **une seule fois** au site. La fiche affiche l'état
+   de chacune : ✅ enregistrée, ⚠️ aucun compte du site lié, ❓ à vérifier, ⏳ en attente.
+   - **⚠️ aucun compte** : la personne doit lier son Discord sur le site, puis cliquez **Renvoyer « aucun compte »**.
+   - **❓ à vérifier** : le site n'a pas répondu clairement ; la présence a *peut-être* été comptée. Vérifiez sur le
+     site avant de cliquer **Renvoyer « à vérifier »**, sinon elle risque de compter deux fois.
+
+### Brancher le site (quand le développeur du site aura donné les informations)
+
+Dans `.env`, remplissez `SITE_API_URL` (adresse de base, par exemple `https://exemple.fr`) et `SITE_API_TOKEN`
+(la clé, **à coller uniquement dans ce fichier**, jamais sur Discord). Si le site attend un autre en-tête que
+`Authorization`, indiquez son nom dans `SITE_API_HEADER`. Relancez Galoob : les présences en attente partent
+automatiquement. Tant que ce n'est pas rempli, rien n'est perdu : elles attendent.
+
+> Cette liaison n'a pas encore pu être testée avec le vrai site. Faites un premier essai avec une seule
+> présence et vérifiez sur le site qu'elle apparaît bien.
+
+---
+
 ## En cas de problème
 
 | Message | Solution |
@@ -109,10 +156,14 @@ Les réponses de Galoob aux boutons ne sont visibles **que par la personne qui c
 | « Base de données injoignable » | Vérifiez `DATABASE_URL` (adresse complète, sans espace), puis relancez |
 | « Missing Permissions » au clic d'un bouton | Le rôle de Galoob doit être **au-dessus** de Visiteur et Candidat (Paramètres du serveur → Rôles) |
 | Le message d'accueil n'apparaît pas | Vérifiez que #bienvenue existe (`npm run discord:verifier`) |
+| `/operation` n'apparaît pas | Voir « Opérations → Mise en place », point 4 |
+| « Il me manque le salon #opérations ou le salon #staff » | Point 3 de la mise en place |
+| « accès refusé par le site (401/403) » dans la fenêtre noire | Vérifiez `SITE_API_TOKEN` et `SITE_API_HEADER` |
 | Autre chose | Copiez-moi le message de la fenêtre noire (jamais le token ni l'adresse de la base) |
 
 ## Vos données
 
 Galoob n'enregistre que le nécessaire : identifiant et pseudo Discord, date d'arrivée et de départ, statut
 (visiteur, candidat…), acceptations du règlement, motifs de départ ajoutés par le staff, et un journal de
-qui a fait quoi. Il ne lit pas le contenu des messages.
+qui a fait quoi. Pour les opérations : les réponses (présent, incertain, absent), les présences validées et
+l'état de leur envoi au site. Il ne lit pas le contenu des messages.

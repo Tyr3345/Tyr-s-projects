@@ -42,6 +42,16 @@ export interface BotEnv extends DiscordAuditEnv {
   readonly rulesUrl: string | null;
   /** Version du règlement : à augmenter quand le règlement change. */
   readonly rulesVersion: string;
+  /** Accès à l'API du site. `null` tant qu'il n'est pas configuré : les présences validées attendent. */
+  readonly siteApi: SiteApiConfig | null;
+}
+
+export interface SiteApiConfig {
+  /** Adresse de base de l'API (sans la route), par exemple https://exemple.fr */
+  readonly baseUrl: string;
+  /** Nom de l'en-tête de protection. Avec `Authorization`, la clé est envoyée sous la forme « Bearer <clé> ». */
+  readonly header: string;
+  readonly token: string;
 }
 
 /** Configuration du bot permanent (npm run galoob). */
@@ -63,6 +73,34 @@ export function readBotEnv(source: NodeJS.ProcessEnv = process.env): BotEnv {
       errors.push('REGLEMENT_URL doit être une adresse web (https://…).');
     }
   }
+  const siteApi = readSiteApi(source, errors);
   if (errors.length > 0) throw new ConfigError(`Configuration invalide :\n- ${errors.join('\n- ')}`);
-  return { ...base, databaseUrl, rulesUrl, rulesVersion: source.REGLEMENT_VERSION?.trim() || '1' };
+  return { ...base, databaseUrl, rulesUrl, rulesVersion: source.REGLEMENT_VERSION?.trim() || '1', siteApi };
+}
+
+const HEADER_NAME = /^[A-Za-z0-9-]{1,64}$/;
+
+/** SITE_API_URL et SITE_API_TOKEN vont ensemble ; les deux vides = site pas encore branché (accepté). */
+function readSiteApi(source: NodeJS.ProcessEnv, errors: string[]): SiteApiConfig | null {
+  const rawUrl = source.SITE_API_URL?.trim() ?? '';
+  const token = source.SITE_API_TOKEN?.trim() ?? '';
+  const header = source.SITE_API_HEADER?.trim() || 'Authorization';
+  if (rawUrl === '' && token === '') return null;
+  if (rawUrl === '' || token === '') {
+    errors.push('SITE_API_URL et SITE_API_TOKEN doivent être remplis tous les deux (ou laissés vides tous les deux).');
+    return null;
+  }
+  let baseUrl = '';
+  try {
+    const url = new URL(rawUrl);
+    const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    if (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) throw new Error();
+    if (url.search !== '' || url.hash !== '' || url.username !== '' || url.password !== '') throw new Error();
+    baseUrl = url.toString().replace(/\/+$/, '');
+  } catch {
+    errors.push('SITE_API_URL doit être une adresse sécurisée (https://…), sans paramètres.');
+  }
+  if (!HEADER_NAME.test(header)) errors.push('SITE_API_HEADER doit être un nom d\'en-tête (lettres, chiffres, tirets).');
+  if (/[\r\n]/.test(token)) errors.push('SITE_API_TOKEN ne doit pas contenir de retour à la ligne.');
+  return baseUrl === '' ? null : { baseUrl, header, token };
 }
