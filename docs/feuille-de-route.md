@@ -70,5 +70,7 @@ elle a été validée** dans le message de validation de Galoob. Le site compte 
 **À ne pas confondre :** le droit de publier ou de valider est un **rôle communautaire Discord**, pas un
 grade RP. Les opérations Halo et Terrium restent séparées.
 
-**Questions ouvertes :** opérations Terrium (plus tard, séparées) ; ce que devient une présence « à vérifier »
-selon la réponse du développeur du site sur les appels envoyés deux fois.
+**Confirmé par le développeur du site :** un appel envoyé deux fois est compté deux fois. La protection contre
+le double envoi de Galoob est donc indispensable (aucun renvoi automatique d'une présence « à vérifier »).
+
+**Questions ouvertes :** opérations Terrium (plus tard, séparées).
