@@ -17,12 +17,16 @@ identifiant Discord (jamais par pseudo).
 opération a été validée par le staff**. Le site compte ces présences (page « Votes & récompenses »). Galoob
 garantit de son côté qu'une présence n'est envoyée qu'une fois par personne et par opération.
 
-**Encore à préciser :**
-- l'URL de base de l'API : le site est `https://www.jetonpeche.fr/` (fourni le 21/12/2026), mais l'adresse
-  exacte de l'API (par exemple `https://www.jetonpeche.fr/api/...`) reste à confirmer, car l'API tourne pour l'instant
-  dans un Docker inaccessible depuis l'extérieur ;
-- le mécanisme de protection (en-tête et jeton) ;
+**Compris le 23/12/2026** (« tu saurais déjà ») : l'URL de base et la protection sont celles de cette demande.
+- Adresse de base : `https://www.jetonpeche.fr` → appel complet `https://www.jetonpeche.fr/api/bot-discord/voter/{idDiscord}`.
+- Protection : en-tête `Authorization: Bearer <jeton>` (section « Sécurité demandée »). C'est le réglage par
+  défaut de Galoob (`SITE_API_HEADER` vide).
+
+**Encore à obtenir :**
+- **le jeton** lui-même, transmis au Fondateur hors Discord et collé uniquement dans le `.env` du bot ;
 - **appel envoyé deux fois** (par exemple après une coupure réseau) : le site le compte-t-il deux fois ?
+
+Non vérifié tant qu'une première présence n'a pas été envoyée et constatée sur le site.
 
 ## En bref
 
